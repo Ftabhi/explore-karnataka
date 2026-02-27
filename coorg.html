@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coorg Trek - Explore Karnataka</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* ===== PAGE LAYOUT ===== */
+
+.coorg-page {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 20px;
+    background: #09121d;
+}
+
+/* ===== MOVING BACKGROUND CARDS ===== */
+
+.bg-track {
+    position: absolute;
+    display: flex;
+    gap: 28px;
+    animation: scrollBg 42s linear infinite;
+    opacity: 0.65;
+    z-index: 0;
+}
+
+@keyframes scrollBg {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.bg-card {
+    min-width: clamp(220px, 24vw, 300px);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.24);
+}
+
+.bg-card img {
+    width: 100%;
+    height: clamp(150px, 18vw, 210px);
+    object-fit: cover;
+}
+
+/* ===== DARK OVERLAY ===== */
+
+.bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        rgba(8, 16, 26, 0.45),
+        rgba(8, 16, 26, 0.3)
+    );
+    backdrop-filter: blur(2px);
+    z-index: 1;
+}
+
+/* ===== CONTENT WRAPPER ===== */
+
+.coorg-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: clamp(18px, 2.8vw, 30px);
+    max-width: 980px;
+    width: 100%;
+    align-items: stretch;
+    justify-content: center;
+}
+
+/* ===== BOOKING FORM CARD ===== */
+
+.booking-card {
+    flex: 1;
+    max-width: 470px;
+    background: rgba(255, 255, 255, 0.94);
+    padding: clamp(22px, 2.6vw, 30px);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 14px 38px rgba(10, 18, 28, 0.24);
+    backdrop-filter: blur(3px);
+}
+
+.booking-card h2 {
+    margin-bottom: 16px;
+    font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+    line-height: 1.25;
+    color: #111827;
+}
+
+.booking-card input,
+.booking-card textarea {
+    width: 100%;
+    padding: 12px 13px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid #d6dbe1;
+    font-size: 0.92rem;
+    color: #1f2937;
+    background: rgba(255,255,255,0.92);
+}
+
+.booking-card button {
+    width: 100%;
+    padding: 12px;
+    background: #ff6b35;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.94rem;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.booking-card button:hover {
+    background: #e85a2a;
+    transform: translateY(-1px);
+}
+
+/* ===== ITINERARY CARD ===== */
+
+.itinerary-card {
+    flex: 1;
+    max-width: 470px;
+    background: rgba(255,255,255,0.9);
+    padding: clamp(22px, 2.6vw, 30px);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 14px 38px rgba(10, 18, 28, 0.24);
+    backdrop-filter: blur(3px);
+}
+
+.itinerary-card h3 {
+    margin-bottom: 14px;
+    font-size: clamp(1.08rem, 1.55vw, 1.3rem);
+    line-height: 1.3;
+    color: #111827;
+}
+
+.itinerary-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.itinerary-card li {
+    margin-bottom: 9px;
+    padding-left: 18px;
+    position: relative;
+    color: #374151;
+    font-size: 0.93rem;
+    line-height: 1.45;
+}
+
+.itinerary-card li::before {
+    content: "\2708";
+    position: absolute;
+    left: 0;
+    color: #ff6b35;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width: 1024px) {
+    .coorg-page {
+        padding: 42px 18px;
+    }
+
+    .coorg-content {
+        max-width: 900px;
+    }
+}
+
+@media(max-width: 900px) {
+    .coorg-content {
+        flex-direction: column;
+        align-items: center;
+        max-width: 560px;
+        gap: 16px;
+    }
+
+    .bg-track {
+        opacity: 0.55;
+        gap: 22px;
+    }
+
+    .booking-card,
+    .itinerary-card {
+        max-width: 100%;
+    }
+}
+
+@media(max-width: 560px) {
+    .coorg-page {
+        padding: 30px 14px;
+    }
+
+    .booking-card,
+    .itinerary-card {
+        border-radius: 14px;
+        padding: 18px;
+    }
+
+    .booking-card h2,
+    .itinerary-card h3 {
+        margin-bottom: 12px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<section class="coorg-page">
+
+    <!-- Background Moving Cards -->
+    <div class="bg-track">
+
+        <div class="bg-card"><img src="images/coorg.jpg"></div>
+        <div class="bg-card"><img src="images/coorg.jpg"></div>
+        <div class="bg-card"><img src="images/coorg.jpg"></div>
+        <div class="bg-card"><img src="images/coorg.jpg"></div>
+
+        <!-- Duplicate for infinite effect -->
+        <div class="bg-card"><img src="images/coorg.jpg"></div>
+        <div class="bg-card"><img src="images/coorg.jpg"></div>
+        <div class="bg-card"><img src="images/coorg.jpg"></div>
+        <div class="bg-card"><img src="images/coorg.jpg"></div>
+
+    </div>
+
+    <div class="bg-overlay"></div>
+
+    <!-- Main Content -->
+    <div class="coorg-content">
+
+        <!-- Booking Form -->
+        <div class="booking-card">
+            <h2>Book Your Coorg Trip</h2>
+
+            <form id="coorgForm">
+                <input type="text" placeholder="Your Name" required>
+                <input type="text" value="Bangalore">
+                <input type="text" value="Coorg">
+                <input type="date" required>
+                <textarea rows="4" placeholder="Special Request"></textarea>
+                <button type="submit">Confirm Booking</button>
+            </form>
+
+            <div id="coorgMsg"></div>
+        </div>
+
+        <!-- Itinerary Card -->
+        <div class="itinerary-card">
+            <h3>Trip: Bangalore → Coorg</h3>
+
+            <ul>
+                <li>Day 1: Departure from Bangalore</li>
+                <li>Day 1: Visit Dubare Elephant Camp</li>
+                <li>Day 2: Abbey Falls</li>
+                <li>Day 2: Raja’s Seat Sunset</li>
+                <li>Day 3: Coffee Plantation Tour</li>
+                <li>Return to Bangalore</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+document.getElementById("coorgForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("coorgMsg").innerHTML =
+        "<p style='color:green; margin-top:15px;'>Booking request sent successfully!</p>";
+    this.reset();
+});
+</script>
+
+</body>
+</html>
+

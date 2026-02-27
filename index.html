@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Karnataka</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+  <header>
+   <!-- Top Contact Bar -->
+<div class="top-bar">
+    <div class="top-left">
+        <a href="tel:+919876543210">📞 +91 98765 43210</a>
+        <a href="mailto:info@explorekarnataka.com">✉ info@explorekarnataka.com</a>
+    </div>
+    <div class="top-right">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+    </div>
+</div>
+
+<!-- Main Navbar -->
+<header class="main-header">
+    <div class="logo">Explore Karnataka</div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="treks.html">Treks</a>
+        <a href="visas.html">Visas</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="search-wrapper">
+    <input type="text" id="searchInput" placeholder="Search destination...">
+    <button onclick="searchPlace()">
+        🔍
+    </button>
+</div></header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+    <div class="hero-slide active" style="background-image: url('images/hero.jpg');"></div>
+    <div class="hero-slide" style="background-image: url('images/hampi.jpg');"></div>
+    <div class="hero-slide" style="background-image: url('images/coorg.jpg');"></div>
+
+    <div class="hero-content">
+        <h1>Best Travel Agency in Karnataka</h1>
+        <p>Explore heritage, hills, and culture like never before.</p>
+        <button id="exploreBtn">Explore Tours</button>
+    </div>
+</section>
+<!-- Upcoming Tours -->
+<section class="upcoming-tours">
+    <div class="section-header">
+        <h2>Upcoming Tours</h2>
+        <a href="#">Show All</a>
+    </div>
+
+    <div class="tour-scroll">
+
+        <div class="tour-card">
+            <img src="images/mysore.jpg" alt="Mysore Tour">
+            <div class="tour-info">
+                <h3>Mysore Royal Trip</h3>
+                <p>15 July 2026</p>
+                <span>₹4,999</span>
+                <button class="book-now" data-booking-url="treks.html" type="button">Book Now</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <img src="images/hampi.jpg" alt="Hampi Tour">
+            <div class="tour-info">
+                <h3>Hampi Heritage Tour</h3>
+                <p>22 July 2026</p>
+                <span>₹5,499</span>
+                <button class="book-now" data-booking-url="treks.html" type="button">Book Now</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <img src="images/coorg.jpg" alt="Coorg Tour">
+            <div class="tour-info">
+                <h3>Coorg Nature Escape</h3>
+                <p>5 August 2026</p>
+                <span>₹6,999</span>
+                <button class="book-now" data-booking-url="treks.html" type="button">Book Now</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <img src="images/hero.jpg" alt="Travel Tour">
+            <div class="tour-info">
+                <h3>Western Ghats Adventure</h3>
+                <p>18 August 2026</p>
+                <span>₹7,499</span>
+                <button class="book-now" data-booking-url="treks.html" type="button">Book Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+    <!-- Featured Destinations -->
+   <!-- Featured Destinations -->
+<section id="destinations" class="destinations">
+    <h2>Featured Destinations</h2>
+
+    <div class="card-container">
+        <div class="card"onclick="openDestination('hampi')">
+            <img src="images/hampi.jpg" alt="Hampi">
+            <h3>Hampi</h3>
+            <p>Ancient ruins and UNESCO heritage site.</p>
+        </div>
+
+        <div class="card"onclick="openDestination('coorg')">
+            <img src="images/coorg.jpg" alt="Coorg">
+            <h3>Coorg</h3>
+            <p>Misty hills and coffee plantations.</p>
+        </div>
+
+        <div class="card" onclick="openDestination('mysore')">
+    <img src="images/mysore.jpg" alt="Mysore">
+    <h3>Mysore</h3>
+    <p>Home of the magnificent Mysore Palace.</p>
+</div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Explore Karnataka | All Rights Reserved</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+<!-- Popular Destinations -->
+<section class="popular-destinations">
+    <h2>Popular Destinations</h2>
+
+    <div class="destination-grid">
+
+        <div class="destination-item">
+            <img src="images/mysore.jpg" alt="Mysore">
+            <div class="overlay">
+                <h3>Mysore</h3>
+            </div>
+        </div>
+
+        <div class="destination-item">
+            <img src="images/hampi.jpg" alt="Hampi">
+            <div class="overlay">
+                <h3>Hampi</h3>
+            </div>
+        </div>
+
+        <div class="destination-item">
+            <img src="images/coorg.jpg" alt="Coorg">
+            <div class="overlay">
+                <h3>Coorg</h3>
+            </div>
+        </div>
+
+        <div class="destination-item">
+            <img src="images/hero.jpg" alt="Western Ghats">
+            <div class="overlay">
+                <h3>Western Ghats</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- International Tours -->
+<section class="tour-category">
+    <div class="section-header">
+        <h2>International Tours</h2>
+        <a href="#">Show All</a>
+    </div>
+
+    <div class="tour-grid">
+        <div class="package-card">
+            <img src="images/hero.jpg" alt="Dubai">
+            <div class="package-info">
+                <h3>Dubai Luxury Trip</h3>
+                <p>5 Days / 4 Nights</p>
+                <span>₹65,000</span>
+            </div>
+        </div>
+
+        <div class="package-card">
+            <img src="images/hero.jpg" alt="Singapore">
+            <div class="package-info">
+                <h3>Singapore Explorer</h3>
+                <p>4 Days / 3 Nights</p>
+                <span>₹55,000</span>
+            </div>
+        </div>
+
+        <div class="package-card">
+            <img src="images/hero.jpg" alt="Thailand">
+            <div class="package-info">
+                <h3>Thailand Escape</h3>
+                <p>6 Days / 5 Nights</p>
+                <span>₹48,000</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Domestic Tours -->
+<section class="tour-category">
+    <div class="section-header">
+        <h2>Domestic Tours</h2>
+        <a href="#">Show All</a>
+    </div>
+
+    <div class="tour-grid">
+        <div class="package-card">
+            <img src="images/coorg.jpg" alt="Coorg">
+            <div class="package-info">
+                <h3>Coorg Retreat</h3>
+                <p>3 Days / 2 Nights</p>
+                <span>₹8,999</span>
+            </div>
+        </div>
+
+        <div class="package-card">
+            <img src="images/mysore.jpg" alt="Mysore">
+            <div class="package-info">
+                <h3>Mysore Cultural Trip</h3>
+                <p>2 Days / 1 Night</p>
+                <span>₹5,499</span>
+            </div>
+        </div>
+
+        <div class="package-card">
+            <img src="images/hampi.jpg" alt="Hampi">
+            <div class="package-info">
+                <h3>Hampi Heritage Tour</h3>
+                <p>2 Days / 2 Nights</p>
+                <span>₹6,999</span>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Why Choose Us -->
+<section class="why-choose">
+    <div class="why-container">
+
+        <div class="why-left">
+            <h2>Why Choose Us</h2>
+
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-icon">💰</div>
+                    <h3>Affordable Pricing</h3>
+                    <p>Best value travel packages without hidden costs.</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-icon">🔒</div>
+                    <h3>High Security</h3>
+                    <p>Safe and secure booking with trusted partners.</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-icon">⚡</div>
+                    <h3>Fast Booking</h3>
+                    <p>Quick confirmations and instant support.</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-icon">📞</div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock assistance for all your trips.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="why-right">
+            <img src="images/hero.jpg" alt="Travel Lifestyle">
+        </div>
+
+    </div>
+</section>
